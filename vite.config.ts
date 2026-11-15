@@ -33,7 +33,11 @@ function extensionManifestPlugin(targetBrowser: 'chrome' | 'firefox' | null): Pl
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
+  if (command === 'build') {
+    process.env.NODE_ENV = 'production';
+  }
+
   const targetEnv = process.env.TARGET_BROWSER;
   const isChrome = mode === 'chrome' || targetEnv === 'chrome';
   const isFirefox = mode === 'firefox' || targetEnv === 'firefox';
@@ -56,6 +60,7 @@ export default defineConfig(({ mode }) => {
   return {
     // Relative base ensures extension pages load local assets correctly
     base: './',
+    define: command === 'build' ? { 'process.env.NODE_ENV': JSON.stringify('production') } : undefined,
     plugins: [
       react(),
       tailwindcss(),

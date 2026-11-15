@@ -64,7 +64,14 @@ function validateTarget(target, isFirefox = false) {
     if (!manifest.browser_specific_settings?.gecko?.id) {
       throw new Error(`Firefox manifest must include browser_specific_settings.gecko.id`);
     }
+    const requiredDataPerms = manifest.browser_specific_settings?.gecko?.data_collection_permissions?.required;
+    if (!Array.isArray(requiredDataPerms) || requiredDataPerms.length === 0) {
+      throw new Error(
+        `Firefox manifest must include browser_specific_settings.gecko.data_collection_permissions.required`
+      );
+    }
     console.log(`  ✓ Validated Firefox gecko ID: ${manifest.browser_specific_settings.gecko.id}`);
+    console.log(`  ✓ Validated Firefox data_collection_permissions: ${JSON.stringify(requiredDataPerms)}`);
   } else {
     if (manifest.browser_specific_settings) {
       throw new Error(`Chrome manifest must not include browser_specific_settings`);
