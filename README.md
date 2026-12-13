@@ -1,39 +1,30 @@
-# SecureVault — Cross-Browser File Encryption Extension
-
 <div align="center">
 
-```
-  ____                             __     __             _  _   
- / ___|   ___   ___  _   _  _ __  \ \   / /  __ _  _   _| || |_ 
- \___ \  / _ \ / __|| | | || '__|  \ \ / /  / _` || | | || || __|
-  ___) ||  __/| (__ | |_| || |      \ V /  | (_| || |_| || || |_ 
- |____/  \___| \___| \__,_||_|       \_/    \__,_| \__,_||_| \__|
-```
+<img src="docs/assets/hero-banner.svg" alt="SecureVault — Zero-Knowledge Cross-Browser File Encryption Extension" width="100%" />
 
-> **"Your files. Your privacy. Your control."**  
-> *Military-grade, zero-knowledge file encryption directly inside your browser.*
+<br />
+<br />
 
----
-
-<!-- Badges / Stickers -->
+<!-- Project Status & Compliance Stickers -->
 [![Version](https://img.shields.io/badge/version-1.0.0-10b981.svg?style=for-the-badge&logo=semver&logoColor=white)](package.json)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-10b981.svg?style=for-the-badge&logo=googlechrome&logoColor=white)](public/manifests/chrome/manifest.json)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Zero Knowledge](https://img.shields.io/badge/Security-Zero--Knowledge-darkgreen.svg?style=for-the-badge&logo=shield&logoColor=white)](#-cryptographic--security-architecture)
+[![AMO Compliant](https://img.shields.io/badge/Firefox%20AMO-Compliant-FF7139.svg?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](public/manifests/firefox/manifest.json)
+[![Zero Knowledge](https://img.shields.io/badge/Privacy-Zero--Knowledge-059669.svg?style=for-the-badge&logo=shield&logoColor=white)](#-cryptographic--security-architecture)
+[![License](https://img.shields.io/badge/License-Apache%202.0-2563eb.svg?style=for-the-badge)](LICENSE)
 
-<!-- Browser Compatibility Badges -->
-[![Google Chrome](https://img.shields.io/badge/Google%20Chrome-Compatible-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
-[![Mozilla Firefox](https://img.shields.io/badge/Mozilla%20Firefox-Compatible-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)](#-testing-in-mozilla-firefox)
-[![Microsoft Edge](https://img.shields.io/badge/Microsoft%20Edge-Compatible-0078D7?style=flat-square&logo=microsoftedge&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
-[![Brave Browser](https://img.shields.io/badge/Brave-Compatible-FB542B?style=flat-square&logo=brave&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
-[![Chromium](https://img.shields.io/badge/Chromium-Supported-005BBB?style=flat-square&logo=chromium&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
+<!-- Browser Compatibility Stickers -->
+[![Google Chrome](https://img.shields.io/badge/Google%20Chrome-Supported-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
+[![Mozilla Firefox](https://img.shields.io/badge/Mozilla%20Firefox-Supported-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)](#-testing-in-mozilla-firefox)
+[![Microsoft Edge](https://img.shields.io/badge/Microsoft%20Edge-Supported-0078D7?style=flat-square&logo=microsoftedge&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
+[![Brave Browser](https://img.shields.io/badge/Brave-Supported-FB542B?style=flat-square&logo=brave&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
+[![Chromium](https://img.shields.io/badge/Chromium-MV3-005BBB?style=flat-square&logo=chromium&logoColor=white)](#-testing-in-google-chrome--chromium-browsers)
 
-<!-- Technology Stack Badges -->
+<!-- Tech Stack Stickers -->
 [![React 19](https://img.shields.io/badge/React-19.0-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![Vite 8](https://img.shields.io/badge/Vite-8.3-646CFF?style=flat-square&logo=vite&logoColor=white)](vite.config.ts)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-CSS%20v4-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Web Cryptography API](https://img.shields.io/badge/Web%20Crypto-AES--256--GCM-success.svg?style=flat-square&logo=w3c&logoColor=white)](#-cryptographic--security-architecture)
+[![Web Crypto API](https://img.shields.io/badge/Web%20Crypto-AES--256--GCM-10b981.svg?style=flat-square&logo=w3c&logoColor=white)](#-live-encryption--decryption-workflow)
 
 </div>
 
@@ -41,143 +32,158 @@
 
 ## 📑 Table of Contents
 
-- [✨ Overview & Highlights](#-overview--highlights)
-- [📁 Supported File Categories](#-supported-file-categories)
-- [🏗️ Extension Architecture & Dual UI](#-extension-architecture--dual-ui)
-- [📦 Directory Structure](#-directory-structure)
+- [✨ Overview & Key Capabilities](#-overview--key-capabilities)
+- [🎬 Live Working Diagrams](#-live-working-diagrams)
+  - [1. Live Encryption & Decryption Workflow](#1-live-encryption--decryption-workflow)
+  - [2. Live Browser Interaction Modes (Popup, Detached Window & Dashboard)](#2-live-browser-interaction-modes)
+  - [3. Cross-Browser Extension Architecture](#3-cross-browser-extension-architecture)
+  - [4. Live `.svault` Binary Container Anatomy](#4-live-svault-binary-container-anatomy)
+- [📁 Supported File Formats](#-supported-file-formats)
+- [📦 Project Structure](#-project-structure)
 - [⚙️ Building the Project](#️-building-the-project)
   - [Prerequisites](#prerequisites)
-  - [NPM Build Scripts](#npm-build-scripts)
+  - [NPM Commands Reference](#npm-commands-reference)
   - [Full Multi-Browser Build](#full-multi-browser-build)
   - [Independent Target Builds](#independent-target-builds)
-- [🦊 Packaging `.xpi` Files for Firefox](#-packaging-xpi-files-for-firefox)
-  - [What is an `.xpi` File?](#what-is-an-xpi-file)
-  - [Method 1: Automated NPM Script (Recommended)](#method-1-automated-npm-script-recommended)
-  - [Method 2: Command Line (Linux & macOS `zip`)](#method-2-command-line-linux--macos-zip)
-  - [Method 3: Windows PowerShell](#method-3-windows-powershell)
-  - [Method 4: Mozilla Official `web-ext` CLI](#method-4-mozilla-official-web-ext-cli)
-  - [Method 5: Python One-Liner](#method-5-python-one-liner)
-  - [Signing & Distribution for Firefox AMO](#signing--distribution-for-firefox-amo)
-- [🌐 Testing in Google Chrome & Chromium Browsers](#-testing-in-google-chrome--chromium-browsers)
-- [🦊 Testing in Mozilla Firefox](#-testing-in-mozilla-firefox)
-- [🧪 End-to-End Test Plan & Verification](#-end-to-end-test-plan--verification)
+- [🦊 Creating `.xpi` Packages for Firefox](#-creating-xpi-packages-for-firefox)
+- [🌐 Installing & Testing in Google Chrome / Chromium](#-testing-in-google-chrome--chromium-browsers)
+- [🦊 Installing & Testing in Mozilla Firefox](#-testing-in-mozilla-firefox)
+- [🧪 End-to-End Verification Test Suite](#-end-to-end-verification-test-suite)
 - [🛡️ Cryptographic & Security Architecture](#-cryptographic--security-architecture)
-- [🔒 Permissions & Privacy Principles](#-permissions--privacy-principles)
+- [🔒 Permissions, CSP & Firefox AMO Compliance](#-permissions-csp--firefox-amo-compliance)
 - [📄 License](#-license)
 
 ---
 
-## ✨ Overview & Highlights
+## ✨ Overview & Key Capabilities
 
-**SecureVault** is a privacy-first browser extension and web application that enables local, authenticated file encryption and decryption without relying on third-party servers, cloud services, or external binaries.
+**SecureVault** is a privacy-first, zero-knowledge browser extension for **Google Chrome**, **Mozilla Firefox**, and **Chromium-based browsers**. It encrypts and decrypts arbitrary binary files completely locally inside your browser using the hardware-accelerated **Web Cryptography API (`window.crypto.subtle`)**.
 
-- 🛡️ **Zero Remote Leakage**: All cryptographic operations execute 100% in local memory using the browser's hardware-accelerated **Web Cryptography API**.
-- 🔐 **Military-Grade Security**: Uses **AES-256-GCM** (Galois/Counter Mode) with **PBKDF2-SHA-256** key derivation and unique cryptographic salts and IVs per file.
-- 🧩 **Cross-Browser Compatibility**: Out-of-the-box build targets for both **Manifest V3 Chrome/Chromium** and **Manifest V3 Firefox** (with `gecko.id` integration).
-- 🎛️ **Dual-Interface Flexibility**:
-  - **Extension Popup** (`popup.html`): Ultra-compact 390px action UI for instant single-file operations.
-  - **Full-Page Dashboard** (`dashboard.html`): Immersive cybersecurity workstation for batch queueing, cryptographic parameter inspection, and session audits.
-- 🎨 **Adaptive Cyber Aesthetic**: High-contrast dark neon mode (`#0a0f0d` with `#10b981` emerald accents) and clean light mode with glassmorphic cards.
-- 📦 **Standalone Binary Container (`.svault`)**: Custom authenticated file packaging preserving original filename, size, and MIME type metadata with tamper detection.
-
----
-
-## 📁 Supported File Categories
-
-SecureVault operates on raw binary streams (`ArrayBuffer`), guaranteeing universal support for every file type without corruption:
-
-| Category | Typical Formats | Encryption & Decryption Support |
-|---|---|:---:|
-| 🎥 **Video & Media** | `.mp4`, `.mkv`, `.mov`, `.avi`, `.webm` | ✅ Full Support |
-| 📄 **Documents** | `.pdf`, `.docx`, `.doc`, `.odt`, `.rtf`, `.txt`, `.md` | ✅ Full Support |
-| 📊 **Presentations & Sheets** | `.pptx`, `.ppt`, `.xlsx`, `.xls`, `.csv` | ✅ Full Support |
-| 🖼️ **Images** | `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.svg`, `.psd`, `.raw` | ✅ Full Support |
-| 🎵 **Audio** | `.mp3`, `.wav`, `.flac`, `.aac`, `.ogg`, `.m4a` | ✅ Full Support |
-| 🗜️ **Archives & Packages** | `.zip`, `.tar`, `.gz`, `.7z`, `.rar`, `.iso`, `.dmg` | ✅ Full Support |
-| 💻 **Code & Databases** | `.ts`, `.js`, `.py`, `.json`, `.sql`, `.sqlite`, `.db` | ✅ Full Support |
-| ⚙️ **Binary & Custom** | Executables, firmware dumps, arbitrary binary streams | ✅ Full Support |
+- 🛡️ **100% Client-Side Execution**: Plaintext bytes, passwords, and derived keys remain strictly in volatile browser memory (`ArrayBuffer` / non-extractable `CryptoKey`) and are never transmitted over any network or written to disk.
+- 🔐 **Dual Authenticated AES-256-GCM**: Independently encrypts both JSON file metadata (`originalName`, `originalSize`, `originalMimeType`, `encryptedAt`) and raw binary file payloads using separate 96-bit CSPRNG IVs and 128-bit GCM authentication tags.
+- 🔑 **Configurable PBKDF2-HMAC-SHA256**: Supports `100,000` (Standard), `250,000` (High), and `600,000` (OWASP Maximum) PBKDF2 iterations with a unique 128-bit random salt per file.
+- 🧩 **Manifest V3 Cross-Browser Builds**: Produces self-contained `chrome-dist/` and `firefox-dist/` bundles (including `browser_specific_settings.gecko.data_collection_permissions: { required: ["none"] }`).
+- 🪟 **Three Seamless UI Surfaces**:
+  1. **Toolbar Action Popup (`390px`)** with native HTML5 **Drag & Drop** so the popup never closes unexpectedly.
+  2. **Detached Persistent Window (`440×640`)** spawned via `chrome.windows.create()` / `browser.windows.create()` so clicking **Browse Files** works cleanly without browser focus-loss auto-close.
+  3. **Full-Page Cybersecurity Dashboard** (`dashboard.html`) with batch queues, audit logs, password entropy generator, and KDF tuning.
 
 ---
 
-## 🏗️ Extension Architecture & Dual UI
+## 🎬 Live Working Diagrams
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    SecureVault Browser Runtime                  │
-└────────────────────────────────┬────────────────────────────────┘
-                                 │
-         ┌───────────────────────┴───────────────────────┐
-         ▼                                               ▼
-┌─────────────────────────────────┐   ┌─────────────────────────────────┐
-│    Action Popup (390px wide)    │   │      Full-Page Dashboard        │
-│       `chrome-dist/popup.html`  │   │   `chrome-dist/dashboard.html`  │
-│      `firefox-dist/popup.html`  │   │  `firefox-dist/dashboard.html`  │
-├─────────────────────────────────┤   ├─────────────────────────────────┤
-│ • Quick File Dropzone           │   │ • Batch Multi-File Queue        │
-│ • Password Generator (12-64 ch) │   │ • Detailed File Inspector       │
-│ • Strength Meter (Entropy bits) │   │ • Cryptographic Audit Log       │
-│ • "Open Dashboard" button       │   │ • In-depth Hash Analysis        │
-└────────────────┬────────────────┘   └────────────────┬────────────────┘
-                 │                                     │
-                 └───────────────────┬─────────────────┘
-                                     ▼
-                ┌─────────────────────────────────────────┐
-                │   Cross-Browser Abstraction Layer       │
-                │         `src/extension/browser.ts`      │
-                │  Handles `chrome.*` & `browser.*` APIS  │
-                └────────────────────┬────────────────────┘
-                                     ▼
-                ┌─────────────────────────────────────────┐
-                │        Client-Side Crypto Core          │
-                │    AES-256-GCM + PBKDF2 (SHA-256)       │
-                │   Web Cryptography API (SubtleCrypto)   │
-                └─────────────────────────────────────────┘
-```
+### 1. Live Encryption & Decryption Workflow
+
+> Animated end-to-end cryptographic pipeline showing CSPRNG salt/IV generation, PBKDF2 key derivation, dual AES-256-GCM encryption, `.svault` packaging, and roundtrip GCM authentication tag verification.
+
+<div align="center">
+  <img src="docs/assets/encryption-workflow.svg" alt="Live SecureVault Encryption and Decryption Workflow" width="100%" />
+</div>
 
 ---
 
-## 📦 Directory Structure
+### 2. Live Browser Interaction Modes
 
-```
+> Illustrates how SecureVault handles file selection cleanly across Toolbar Popup Drag & Drop, Detached Window (`popup.html?mode=window`), and the Full-Page Dashboard (`dashboard.html`).
+
+<div align="center">
+  <img src="docs/assets/live-popup-flow.svg" alt="Live Browser Interaction Modes: Popup Drag and Drop, Detached Window, and Dashboard" width="100%" />
+</div>
+
+---
+
+### 3. Cross-Browser Extension Architecture
+
+> Dual-target Manifest V3 build architecture sharing `src/extension/browser.ts` and the WebCrypto engine while keeping zero network permissions.
+
+<div align="center">
+  <img src="docs/assets/extension-architecture.svg" alt="Cross-Browser Extension Architecture Diagram" width="100%" />
+</div>
+
+---
+
+### 4. Live `.svault` Binary Container Anatomy
+
+> Byte-accurate map of the 55-byte big-endian binary header followed by authenticated metadata and file payload streams.
+
+<div align="center">
+  <img src="docs/assets/svault-container.svg" alt="Live .svault Binary Container Layout (55-Byte Header)" width="100%" />
+</div>
+
+---
+
+## 📁 Supported File Formats
+
+SecureVault operates on raw binary `ArrayBuffer` streams and restores original files byte-for-byte with original filename and MIME type preserved:
+
+| Category | Supported Extensions | Integrity & Restore |
+|---|---|---|
+| 🎥 **Videos & Media** | `.mp4`, `.mkv`, `.mov`, `.avi`, `.webm` | ✅ Byte-for-byte + MIME restored |
+| 📄 **Documents** | `.pdf`, `.docx`, `.doc`, `.odt`, `.rtf`, `.txt`, `.md` | ✅ Byte-for-byte + MIME restored |
+| 📊 **Presentations & Sheets** | `.pptx`, `.ppt`, `.xlsx`, `.xls`, `.csv` | ✅ Byte-for-byte + MIME restored |
+| 🖼️ **Images & Design** | `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, `.psd`, `.raw` | ✅ Byte-for-byte + MIME restored |
+| 🎵 **Audio** | `.mp3`, `.wav`, `.flac`, `.aac`, `.ogg`, `.m4a` | ✅ Byte-for-byte + MIME restored |
+| 🗜️ **Archives & Disk Images** | `.zip`, `.tar`, `.gz`, `.7z`, `.rar`, `.iso`, `.dmg` | ✅ Byte-for-byte + MIME restored |
+| 💻 **Source Code & Data** | `.ts`, `.js`, `.py`, `.json`, `.sql`, `.sqlite`, `.db` | ✅ Byte-for-byte + MIME restored |
+| ⚙️ **Arbitrary Binary** | Executables, firmware dumps, custom binary files | ✅ Byte-for-byte + MIME restored |
+
+---
+
+## 📦 Project Structure
+
+```text
 securevault/
-├── chrome-dist/                  # Chrome / Chromium Unpacked Extension
-│   ├── manifest.json             # Manifest V3 for Chromium browsers
-│   ├── popup.html                # 390px action popup entry point
-│   ├── dashboard.html            # Full-page workstation tab entry point
-│   ├── icons/                    # 16x16, 32x32, 48x48, 128x128 icons
-│   └── assets/                   # Compiled JS chunks & Tailwind CSS
+├── chrome-dist/                    # Generated Chrome / Chromium MV3 unpacked extension
+│   ├── manifest.json               # Chrome Manifest V3
+│   ├── popup.html                  # Toolbar popup & detached window entry
+│   ├── dashboard.html              # Full-page workstation tab entry
+│   ├── icons/                      # 16x16, 32x32, 48x48, 128x128 PNG icons
+│   └── assets/                     # Production Vite JS & CSS chunks
 │
-├── firefox-dist/                 # Firefox WebExtension
-│   ├── manifest.json             # Manifest V3 with Gecko extension ID
-│   ├── popup.html                # 390px action popup entry point
-│   ├── dashboard.html            # Full-page workstation tab entry point
-│   ├── icons/                    # Extension icons
-│   └── assets/                   # Compiled JS chunks & Tailwind CSS
+├── firefox-dist/                   # Generated Mozilla Firefox MV3 extension
+│   ├── manifest.json               # Firefox MV3 (gecko.id + data_collection_permissions)
+│   ├── popup.html                  # Toolbar popup & detached window entry
+│   ├── dashboard.html              # Full-page workstation tab entry
+│   ├── icons/                      # Extension icons
+│   └── assets/                     # Production Vite JS & CSS chunks
+│
+├── docs/
+│   └── assets/                     # Live animated SVGs embedded in README
+│       ├── hero-banner.svg
+│       ├── encryption-workflow.svg
+│       ├── live-popup-flow.svg
+│       ├── extension-architecture.svg
+│       └── svault-container.svg
 │
 ├── public/
-│   ├── icons/                    # Source PNG & SVG icons
+│   ├── icons/                      # Generated PNG icons (copied into both dists)
 │   └── manifests/
-│       ├── chrome/manifest.json  # Chromium Manifest source
-│       └── firefox/manifest.json # Firefox Manifest source
+│       ├── chrome/manifest.json    # Chrome MV3 manifest source
+│       └── firefox/manifest.json   # Firefox MV3 manifest source
 │
 ├── scripts/
-│   ├── build-all.mjs             # Orchestrated multi-browser build pipeline
-│   ├── generate-icons.mjs        # Programmatic high-res icon generator
-│   ├── package-extensions.mjs    # Generates .xpi and .zip distribution archives
-│   └── validate-build.mjs        # Validates manifest & asset bundle integrity
+│   ├── build-all.mjs               # Orchestrates icons -> Chrome -> Firefox -> validation
+│   ├── generate-icons.mjs          # Generates 16/32/48/128 PNG icons
+│   ├── package-extensions.mjs      # Packages securevault-firefox.xpi & securevault-chrome.zip
+│   └── validate-build.mjs          # Verifies JSON manifests, Gecko ID, data permissions & paths
 │
 ├── src/
-│   ├── components/               # UI components (Dropzone, Stats, PasswordInput, etc.)
+│   ├── components/                 # Reusable React UI (Dropzone, PasswordGenerator, Workspaces)
+│   ├── config/encryptionConfig.ts  # Crypto constants, iteration tiers, container version
 │   ├── extension/
-│   │   ├── browser.ts            # Unified Chrome/Firefox runtime API bridge
-│   │   ├── popup.tsx             # Popup React entry point
-│   │   └── dashboard.tsx         # Dashboard React entry point
-│   ├── services/                 # WebCrypto AES-GCM engine & container parser
-│   └── types/                    # TypeScript interfaces
+│   │   ├── browser.ts              # Cross-browser chrome.*/browser.* API wrapper
+│   │   ├── popup.tsx               # Extension popup & detached window React root
+│   │   └── dashboard.tsx           # Extension dashboard React root
+│   ├── hooks/                      # useFileSelection, useTheme, useToast, useHistory
+│   ├── services/
+│   │   ├── encryptedFileFormat.ts  # 55-byte binary header builder & parser
+│   │   ├── fileEncryptionService.ts# PBKDF2 + Dual AES-256-GCM encryption
+│   │   └── fileDecryptionService.ts# Header slice check + authenticated decryption
+│   └── utils/                      # File icons, size formatting, safe download & clipboard helpers
 │
-├── package.json                  # Scripts & dependencies
-├── tsconfig.json                 # Strict TypeScript configuration
-└── vite.config.ts                # Dual-mode multi-page Vite bundle configuration
+├── package.json
+├── tsconfig.json
+└── vite.config.ts                  # Enforces production NODE_ENV on build + browser mode switching
 ```
 
 ---
@@ -186,408 +192,212 @@ securevault/
 
 ### Prerequisites
 
-- **Node.js**: `v18.0.0` or higher (tested on Node v20 & v22 LTS)
-- **NPM**: `v9.0.0` or higher (or Bun / PNPM)
-- **Python 3** *(optional, for fast packaging)*: Standard on Linux/macOS
+- **Node.js**: `v18.0.0` or higher (recommended `v20` / `v22` LTS)
+- **npm**: `v9.0.0` or higher
+- **Python 3** *(optional)*: Used by `scripts/package-extensions.mjs` for cross-platform `.xpi` and `.zip` packaging
 
-First, ensure dependencies are installed:
+Install dependencies cleanly:
 
 ```bash
 npm install
 ```
 
-### NPM Build Scripts
+### NPM Commands Reference
 
-| Command | Action | Output Artifacts |
+| Command | Description | Output |
 |---|---|---|
-| `npm run build` | **Main Build**: Compiles Chrome & Firefox builds + validation | `chrome-dist/` and `firefox-dist/` |
-| `npm run build:chrome` | Compiles Chromium Manifest V3 extension only | `chrome-dist/` |
-| `npm run build:firefox` | Compiles Firefox Manifest V3 extension only | `firefox-dist/` |
-| `npm run package` | Builds and compresses both extensions into archives | `securevault-chrome.zip` & `securevault-firefox.xpi` |
-| `npm run package:xpi` | Generates the Firefox `.xpi` add-on archive | `securevault-firefox.xpi` |
-| `npm run package:zip` | Generates the Chrome distribution `.zip` archive | `securevault-chrome.zip` |
-| `npm run dev` | Runs the local Vite development server with HMR | `http://localhost:3000` |
-| `npm run typecheck` | Validates strict TypeScript types with zero emissions | Console report |
-| `npm run clean` | Removes all previous build artifacts and archives | Cleans `dist`, `*-dist`, `*.xpi`, `*.zip` |
-
----
+| `npm run build` | **Full Pipeline**: Generates icons, builds Chrome + Firefox, and runs validation | `chrome-dist/` & `firefox-dist/` |
+| `npm run build:chrome` | Builds the Chrome / Chromium Manifest V3 bundle | `chrome-dist/` |
+| `npm run build:firefox` | Builds the Mozilla Firefox Manifest V3 bundle | `firefox-dist/` |
+| `npm run package` | Packages both distributions into installable archives | `securevault-chrome.zip` & `securevault-firefox.xpi` |
+| `npm run package:xpi` | Packages `firefox-dist/` into a root-aligned `.xpi` file | `securevault-firefox.xpi` |
+| `npm run package:zip` | Packages `chrome-dist/` into a Chrome Web Store `.zip` archive | `securevault-chrome.zip` |
+| `npm run dev` | Starts Vite development server on port `3000` | `http://localhost:3000` |
+| `npm run typecheck` | Runs strict TypeScript validation (`tsc --noEmit`) | Zero exit code on pass |
+| `npm run clean` | Removes generated `dist/`, `chrome-dist/`, `firefox-dist/`, `*.xpi`, `*.zip` | Clean workspace |
 
 ### Full Multi-Browser Build
-
-To build both browser distributions in a single command:
 
 ```bash
 npm run build
 ```
 
-This automated pipeline executes:
-1. `scripts/generate-icons.mjs`: Ensures high-resolution 16px, 32px, 48px, and 128px PNG icons exist.
-2. `npm run build:chrome`: Invokes Vite in Chrome mode to produce `chrome-dist/`.
-3. `npm run build:firefox`: Invokes Vite in Firefox mode to produce `firefox-dist/`.
-4. `scripts/validate-build.mjs`: Inspects both directories for manifest syntax, required icons, valid entry points, and Gecko ID verification.
+This executes four steps sequentially and exits non-zero if any step fails:
+1. `node scripts/generate-icons.mjs` — Ensures crisp `16px`, `32px`, `48px`, and `128px` PNG icons exist.
+2. `npm run build:chrome` — Runs Vite in production mode with `--mode chrome` into `chrome-dist/`.
+3. `npm run build:firefox` — Runs Vite in production mode with `--mode firefox` into `firefox-dist/`.
+4. `node scripts/validate-build.mjs` — Validates JSON manifests, relative HTML asset paths, required icons, Firefox `gecko.id`, and `data_collection_permissions`.
 
 ### Independent Target Builds
 
-If you are only working on one browser, build each independently:
-
 ```bash
-# Chrome / Edge / Brave / Chromium only:
+# Build Chrome / Edge / Brave / Chromium only:
 npm run build:chrome
 
-# Mozilla Firefox only:
+# Build Mozilla Firefox only:
 npm run build:firefox
 ```
 
 ---
 
-## 🦊 Packaging `.xpi` Files for Firefox
+## 🦊 Creating `.xpi` Packages for Firefox
 
-### What is an `.xpi` File?
+An **`.xpi`** (*Cross-Platform Installer*) is a standard ZIP archive containing the contents of `firefox-dist/` **directly at the archive root** (`manifest.json`, `popup.html`, `dashboard.html`, `icons/`, `assets/`).
 
-An **`.xpi`** (pronounced *"zippy"*, short for *Cross-Platform Installer*) is the standard file packaging format used by Mozilla Firefox for extensions and themes. 
+> ⚠️ **Important**: Never zip the `firefox-dist` folder wrapper itself — `manifest.json` must sit at the top level of the archive or Firefox will report `"This add-on could not be installed because it appears to be corrupt."`
 
-Technically, an `.xpi` file is simply a standard **PKZIP (ZIP) archive** whose root directory directly contains:
-- `manifest.json` (at the root of the archive, **not** nested inside a folder)
-- `popup.html` & `dashboard.html`
-- `icons/`
-- `assets/`
-
-> ⚠️ **CRITICAL RULE**: The contents of `firefox-dist/` must be placed directly at the root of the `.xpi` archive. If you zip the folder `firefox-dist` itself, Firefox will reject it with the error: `"This add-on could not be installed because it appears to be corrupt."`
-
----
-
-### Method 1: Automated NPM Script (Recommended)
-
-SecureVault includes a built-in packaging script that formats the `.xpi` file automatically:
+### Option 1: Automated NPM Script (Recommended)
 
 ```bash
-# Generate the Firefox .xpi package:
 npm run package:xpi
+# Creates ./securevault-firefox.xpi
 ```
 
-To package both Firefox `.xpi` and Chrome `.zip` simultaneously:
+To package both Firefox `.xpi` and Chrome `.zip` together:
 
 ```bash
 npm run package
 ```
 
-**Output**:
-- `securevault-firefox.xpi` (ready for Firefox installation or AMO submission)
-- `securevault-chrome.zip` (ready for Chrome Web Store upload)
-
----
-
-### Method 2: Command Line (Linux & macOS `zip`)
-
-If you prefer building the `.xpi` directly from your terminal using native Unix `zip`:
-
-1. Ensure the Firefox distribution is built:
-   ```bash
-   npm run build:firefox
-   ```
-
-2. Change directory into `firefox-dist` and zip the contents:
-   ```bash
-   cd firefox-dist
-   zip -r ../securevault-firefox.xpi *
-   cd ..
-   ```
-
-3. Confirm the archive contents:
-   ```bash
-   unzip -l securevault-firefox.xpi
-   ```
-   *Verify that `manifest.json` is listed at the root (`manifest.json`), not `firefox-dist/manifest.json`.*
-
----
-
-### Method 3: Windows PowerShell
-
-On Windows PowerShell:
-
-1. Build the distribution:
-   ```powershell
-   npm run build:firefox
-   ```
-
-2. Archive the contents of `firefox-dist`:
-   ```powershell
-   Compress-Archive -Path firefox-dist\* -DestinationPath securevault-firefox.zip
-   Rename-Item -Path securevault-firefox.zip -NewName securevault-firefox.xpi
-   ```
-
----
-
-### Method 4: Mozilla Official `web-ext` CLI
-
-You can also use Mozilla's official developer tool [`web-ext`](https://github.com/mozilla/web-ext):
-
-```bash
-# Build using npx (no global install required):
-npx web-ext build --source-dir=firefox-dist --artifacts-dir=web-ext-artifacts --overwrite-dest
-```
-
-This will output an `.xpi` or `.zip` file inside `web-ext-artifacts/`.
-
----
-
-### Method 5: Python One-Liner
-
-Using Python 3 (available on nearly all systems):
+### Option 2: Native `zip` CLI (Linux & macOS)
 
 ```bash
 npm run build:firefox
-python3 -c "import zipfile, os; z = zipfile.ZipFile('securevault-firefox.xpi', 'w', zipfile.ZIP_DEFLATED); [z.write(os.path.join(r, f), os.path.relpath(os.path.join(r, f), 'firefox-dist')) for r, d, fs in os.walk('firefox-dist') for f in fs]; z.close()"
+cd firefox-dist && zip -r ../securevault-firefox.xpi . && cd ..
+unzip -l securevault-firefox.xpi
 ```
 
----
+### Option 3: Windows PowerShell
 
-### Signing & Distribution for Firefox AMO
+```powershell
+npm run build:firefox
+Compress-Archive -Path firefox-dist\* -DestinationPath securevault-firefox.zip -Force
+Move-Item -Path securevault-firefox.zip -Destination securevault-firefox.xpi -Force
+```
 
-For permanent, production use in regular Mozilla Firefox release builds:
+### Option 4: Mozilla `web-ext` CLI
 
-1. Create a developer account at [Mozilla Add-on Developer Hub (AMO)](https://addons.mozilla.org/developers/).
-2. Submit your `securevault-firefox.xpi` for:
-   - **Self-distribution (Unlisted)**: Mozilla signs your `.xpi` within minutes. You can host the signed `.xpi` on GitHub Releases, your intranet, or distribute directly to users.
-   - **Public Listing (Listed)**: SecureVault will appear on the Firefox Add-ons marketplace.
-3. For local automated signing using your AMO API credentials:
-   ```bash
-   npx web-ext sign --source-dir=firefox-dist --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JWT_SECRET
-   ```
+```bash
+npm run build:firefox
+npx web-ext build --source-dir=firefox-dist --artifacts-dir=web-ext-artifacts --overwrite-dest
+```
+
+### Signing for Production Firefox Distribution (AMO)
+
+```bash
+npx web-ext sign \
+  --source-dir=firefox-dist \
+  --api-key=$AMO_JWT_ISSUER \
+  --api-secret=$AMO_JWT_SECRET
+```
 
 ---
 
 ## 🌐 Testing in Google Chrome & Chromium Browsers
 
-Compatible with **Google Chrome**, **Microsoft Edge**, **Brave Browser**, **Opera**, and **Vivaldi**.
+Works with **Google Chrome**, **Brave**, **Microsoft Edge**, **Opera**, and **Vivaldi**.
 
-### Step 1: Build the Chrome Extension
-
-```bash
-npm run build:chrome
-```
-*(Or `npm run build`)*
-
-### Step 2: Open Extensions Management
-
-In Google Chrome, navigate to:
-```
-chrome://extensions
-```
-*(In Brave: `brave://extensions` | In Edge: `edge://extensions`)*
-
-### Step 3: Enable Developer Mode
-
-Locate the toggle switch labeled **"Developer mode"** in the top-right corner of the page and turn it **ON**.
-
-### Step 4: Load Unpacked Extension
-
-1. Click the **"Load unpacked"** button in the top-left toolbar.
-2. In the file picker dialog, browse to your project folder and select:
+1. **Build the Chrome Extension**:
+   ```bash
+   npm run build:chrome
    ```
-   /path/to/securevault/chrome-dist
-   ```
-3. Click **Select Folder** / **Open**.
-
-### Step 5: Pin the Extension & Test the Popup
-
-1. Click the puzzle-piece icon (Extensions) in your browser toolbar.
-2. Find **SecureVault** and click the **Pin** icon.
-3. Click the SecureVault green shield icon to open the **Popup Window**:
-   - **Direct Drag & Drop**: Drag and drop any file directly onto the drop zone.
-   - **Persistent Detached Window**: In Chrome and Chromium browsers, opening an OS file picker from a toolbar dropdown popup may cause the browser to automatically dismiss the popup upon losing window focus. SecureVault provides an **"Open in detached window"** button (`ExternalLink` icon in the popup header and inside the drop zone). Clicking this opens a dedicated, persistent window that never closes when selecting files from your computer.
-   - Enter a secure password (use the password generator to test generation).
-   - Click **"Encrypt File"**.
-   - Download the resulting `.svault` file.
-   - Switch to the **"Decrypt"** tab and restore the original file.
-
-### Step 6: Test the Full-Page Dashboard
-
-1. In the popup, click the **"Open SecureVault"** (expand) button at the top right or click the Dashboard link in the footer.
-2. A new browser tab will open displaying `chrome-extension://<extension-id>/dashboard.html`.
-3. Test batch encryption, audit logs, and settings in full-screen view.
-
-### Step 7: How to Debug / Inspect Console in Chrome
-
-- **Debugging Popup**: Right-click anywhere inside the SecureVault popup window and choose **"Inspect"**. This opens Chrome DevTools scoped to `popup.html` (note that keeping DevTools open also pins the popup and prevents it from auto-closing).
-- **Debugging Dashboard**: Press `F12` or `Ctrl+Shift+I` (Mac: `Cmd+Option+I`) while on `dashboard.html`.
-- **Reloading Code Changes**: When you recompile (`npm run build:chrome`), return to `chrome://extensions` and click the **Refresh (↻)** icon on the SecureVault card.
+2. **Open Extension Settings**:
+   Navigate to `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
+3. **Enable Developer Mode**:
+   Toggle **Developer mode** ON (top right).
+4. **Load Unpacked**:
+   Click **Load unpacked** and select the **`chrome-dist/`** directory.
+5. **Pin & Test**:
+   - Click the toolbar puzzle icon and **Pin** SecureVault.
+   - **Drag & Drop**: Drag any file onto the popup dropzone directly (keeps popup open).
+   - **Detached Persistent Window**: If you prefer browsing files via the OS file picker without the Chrome popup closing on focus loss, click the **`↗` (Open in detached window)** icon in the popup header or inside the drop zone.
+   - **Full Dashboard**: Click the **`⛶` (Expand)** button to launch `dashboard.html` in a full browser tab.
+6. **Inspect & Debug**:
+   - Right-click inside the popup → **Inspect** (DevTools also keeps the popup pinned open).
+   - After editing source files, re-run `npm run build:chrome` and click **Reload (↻)** on `chrome://extensions`.
 
 ---
 
 ## 🦊 Testing in Mozilla Firefox
 
-Compatible with **Firefox Standard**, **Firefox Developer Edition**, and **Firefox Nightly**.
+Works with **Firefox Release**, **Firefox Developer Edition**, and **Firefox Nightly**.
 
-### Step 1: Build the Firefox Extension
-
-```bash
-npm run build:firefox
-```
-
-*(Or build the `.xpi` via `npm run package:xpi`)*
-
-### Step 2: Open Firefox Debugging
-
-In Mozilla Firefox, enter the following URL in the address bar:
-```
-about:debugging#/runtime/this-firefox
-```
-
-### Step 3: Load Temporary Add-on
-
-1. In the **"This Firefox"** section, locate the heading **"Temporary Extensions"**.
-2. Click the **"Load Temporary Add-on..."** button.
-3. You have two options:
-   - **Option A (Unpacked Folder)**: Navigate into `firefox-dist/` and select **`manifest.json`**.
-   - **Option B (Packaged XPI)**: Select **`securevault-firefox.xpi`** from your project root.
-4. SecureVault will immediately appear in the extension list with Extension ID:
+1. **Build & Package**:
+   ```bash
+   npm run build:firefox
+   # Optional .xpi package:
+   npm run package:xpi
    ```
-   securevault@local-extension
+2. **Open Firefox Debugging**:
+   Navigate to:
+   ```text
+   about:debugging#/runtime/this-firefox
    ```
-
-### Step 4: Pin and Test
-
-1. Click the extension puzzle piece icon in the Firefox toolbar.
-2. Pin SecureVault to the toolbar.
-3. Click the icon to verify the 390px popup layout, file encryption, and theme toggling.
-4. Click **"Open SecureVault"** to verify the full tab `dashboard.html`.
-
-### Step 5: How to Debug / Inspect Console in Firefox
-
-1. In `about:debugging#/runtime/this-firefox`, find the **SecureVault** card.
-2. Click the **"Inspect"** button on the extension card.
-3. A dedicated Firefox Developer Tools Toolbox will open, allowing you to view console logs, inspect HTML/CSS elements, and debug WebCrypto API execution.
-4. To reload after code edits: Click **"Reload"** on the SecureVault card in `about:debugging`.
-
-### Step 6: Permanent Testing in Firefox Nightly / Developer Edition
-
-Standard Firefox requires AMO signatures for permanently installed extensions. For persistent local testing without reloading after browser restart:
-1. Open **Firefox Developer Edition** or **Firefox Nightly**.
-2. Go to `about:config` and set:
-   ```
-   xpinstall.signatures.required = false
-   ```
-3. Open `about:addons`, click the gear icon (⚙️) -> **"Install Add-on From File..."** and select `securevault-firefox.xpi`.
+3. **Load Temporary Add-on**:
+   Click **Load Temporary Add-on...** and select either:
+   - `firefox-dist/manifest.json` (unpacked), **or**
+   - `securevault-firefox.xpi` (packaged archive).
+4. **Verify Extension Metadata**:
+   Confirm the extension loads with ID `securevault@local-extension` and passes manifest validation cleanly.
+5. **Test Popup & Dashboard**:
+   - Open SecureVault from the toolbar Extensions menu.
+   - Test **Encrypt**, **Decrypt**, **PassGen**, **Config**, **Detached Window (`↗`)**, and **Full Dashboard (`⛶`)**.
+6. **Persistent Local Testing (Developer Edition / Nightly)**:
+   - Open `about:config` → set `xpinstall.signatures.required = false`.
+   - Open `about:addons` → ⚙️ Gear Icon → **Install Add-on From File...** → choose `securevault-firefox.xpi`.
 
 ---
 
-## 🧪 End-to-End Test Plan & Verification
+## 🧪 End-to-End Verification Test Suite
 
-Run through these comprehensive verification test cases to ensure 100% cryptographic and functional integrity:
-
-### Test 1: Encryption & Decryption Roundtrip
-1. Prepare a test document (e.g., `contract.pdf` or `photo.jpg`).
-2. Encrypt the file using password: `CorrectHorseBatteryStaple!2026`.
-3. Save the resulting file (`contract.pdf.svault`).
-4. Switch to **Decrypt** tab, upload `contract.pdf.svault`, enter the identical password.
-5. Click **Decrypt File** and open the restored file.
-6. **Expected Result**: File opens cleanly and has identical SHA-256 checksum to original.
-
-### Test 2: Tamper Detection (Authentication Tag Verification)
-1. Encrypt any test file to create `test.svault`.
-2. Open `test.svault` in a hex editor or run:
-   ```bash
-   # Flip a single byte inside ciphertext:
-   python3 -c "data = bytearray(open('test.svault','rb').read()); data[-10] ^= 0xFF; open('tampered.svault','wb').write(data)"
-   ```
-3. Attempt to decrypt `tampered.svault` in SecureVault with the correct password.
-4. **Expected Result**: Decryption fails with an explicit error: `"Authentication tag mismatch or invalid password"`. The file is rejected before any corrupted plaintext is emitted.
-
-### Test 3: Wrong Password Rejection
-1. Attempt to decrypt an encrypted `.svault` file using an incorrect password.
-2. **Expected Result**: Decryption aborts safely without crashing, presenting a clear error notification.
-
-### Test 4: Cross-Browser Compatibility Test
-1. Encrypt a file inside **Google Chrome** (`chrome-dist`).
-2. Load the resulting `.svault` file inside **Mozilla Firefox** (`firefox-dist`).
-3. Decrypt the file with the original password.
-4. **Expected Result**: Seamless decryption across browser boundaries.
-
-### Test 5: Theme Switching & State
-1. Toggle between Dark Neon Mode and Clean Light Mode using the sun/moon button in both Popup and Dashboard.
-2. Close and reopen the popup.
-3. **Expected Result**: Selected theme preference persists in local storage.
+| Test Case | Steps | Expected Outcome |
+|---|---|---|
+| **1. Roundtrip Integrity** | Encrypt a `.pdf`, `.mp4`, or `.png` with a password → download `.svault` → switch to Decrypt → enter password → download restored file | Original filename, MIME type, and SHA-256 hash match 100% |
+| **2. Header Slice Pre-Check** | Upload any non-`.svault` file (e.g., plain `.txt`) into Decrypt tab | Rejected instantly after inspecting first 55 bytes (`HEADER_SIZE`) without buffering whole file into RAM |
+| **3. GCM Tamper Detection** | Flip 1 byte in an `.svault` ciphertext (`python3 -c "d=bytearray(open('a.svault','rb').read());d[-8]^=1;open('bad.svault','wb').write(d)"`) and attempt decrypt | Aborts with authentication error; zero corrupted output emitted |
+| **4. Wrong Password Rejection** | Attempt decrypting a valid `.svault` container with an incorrect password | Fails safely at metadata GCM tag check without leaking metadata |
+| **5. Cross-Browser Portability** | Encrypt a file in **Chrome** (`chrome-dist/`), decrypt the `.svault` file in **Firefox** (`firefox-dist/`) | Seamless cross-browser restoration |
+| **6. Detached Window File Browse** | Click **Open in detached window** (`↗`) in the popup, click the dropzone, and browse OS file dialog | Detached `440×640` window stays open while selecting files |
 
 ---
 
 ## 🛡️ Cryptographic & Security Architecture
 
-```
-                  RAW FILE BYTES (Cleartext)
-                             │
-                             ▼
-┌────────────────────────────────────────────────────────┐
-│  Key Derivation Function: PBKDF2 (NIST SP 800-132)      │
-│  • Master Password (user input)                        │
-│  • Salt: 16 bytes (128-bit) CSPRNG                     │
-│  • Hash Algorithm: SHA-256                             │
-│  • Iterations: 100,000 rounds                          │
-└────────────────────────────┬───────────────────────────┘
-                             │ Derived 256-bit Key
-                             ▼
-┌────────────────────────────────────────────────────────┐
-│  Authenticated Cipher: AES-GCM (NIST SP 800-38D)       │
-│  • Key Size: 256 bits                                  │
-│  • Initialization Vector (IV): 12 bytes (96-bit) CSPRNG│
-│  • Authentication Tag: 16 bytes (128 bits)             │
-│  • Associated Data (AAD): File metadata header         │
-└────────────────────────────┬───────────────────────────┘
-                             │
-                             ▼
-                   ENCRYPTED .svault CONTAINER
-```
-
-### The `.svault` Binary Container Format
-
-When a file is encrypted, SecureVault wraps the ciphertext into a tamper-evident binary format:
-
-```
-+----------------+----------------+----------------+----------------+
-|  Magic Bytes   | Version (1B)   | Salt (16B)     | IV (12B)       |
-| "SVAULT" (6B)  | 0x01           | PBKDF2 Salt    | AES-GCM IV     |
-+----------------+----------------+----------------+----------------+
-| Metadata Length| Metadata JSON (Original Name, MIME, Size, Timestamp)|
-| (2 Bytes uint16)|                                                 |
-+----------------+--------------------------------------------------+
-| Ciphertext Payload + 128-bit Authentication Tag (End of Stream)   |
-+-------------------------------------------------------------------+
-```
+| Layer | Implementation Details |
+|---|---|
+| **Key Derivation (KDF)** | `PBKDF2` with `HMAC-SHA-256`, `100,000` / `250,000` / `600,000` iterations, `16-byte` (128-bit) CSPRNG salt |
+| **Symmetric Cipher** | `AES-256-GCM` (NIST SP 800-38D), `256-bit` non-extractable `CryptoKey`, `128-bit` authentication tag |
+| **Nonce Separation** | Distinct `12-byte` (96-bit) CSPRNG IVs for encrypted metadata (`metadataIv`) and file payload (`payloadIv`) |
+| **55-Byte Binary Header** | `SVAULT` (6B) + `version` (1B) + `iterations` (4B BE) + `salt` (16B) + `metadataIv` (12B) + `payloadIv` (12B) + `metaLength` (4B BE) |
+| **Filename Sanitization** | Restored metadata filenames are sanitized via `sanitizeFilename()` before Blob download |
 
 ---
 
-## 🔒 Permissions & Privacy Principles
+## 🔒 Permissions, CSP & Firefox AMO Compliance
 
-SecureVault strictly adheres to the **Principle of Least Privilege**:
-
-- ❌ **No `<all_urls>` or `*://*/*`**: SecureVault does not inject scripts or read webpage content.
-- ❌ **No History or Cookies**: Zero access to browser history, bookmarks, or browsing activities.
-- ❌ **No Remote Telemetry**: No Google Analytics, no error reporting pings, no telemetry.
-- ❌ **No External CDNs**: All scripts, stylesheets, and icons are bundled locally in the distribution.
-- ❌ **No Insecure Storage**: Passwords and decryption keys are held strictly in transient memory (`Uint8Array`) and are never written to `chrome.storage` or `localStorage`.
-
-### Content Security Policy (CSP)
-
-Both Chrome and Firefox distributions enforce an unyielding CSP:
-
-```json
-"content_security_policy": {
-  "extension_pages": "script-src 'self'; object-src 'self'; frame-ancestors 'none';"
-}
-```
+- **Minimal Permissions**: Requests only `"storage"` (for local UI preferences). Zero host permissions (`<all_urls>`), zero tab reading, zero cookies, zero history access, zero content scripts.
+- **Firefox Data Collection Declaration**: Explicitly declares zero external telemetry or personal data collection in `public/manifests/firefox/manifest.json`:
+  ```json
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "securevault@local-extension",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+  ```
+- **Strict Content Security Policy**:
+  ```json
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+  ```
+- **Clean Production React Bundles**: `vite.config.ts` enforces `NODE_ENV=production` during all extension builds (`build:chrome`, `build:firefox`, `build`) with zero `dangerouslySetInnerHTML` or unsafe DOM HTML injection in application source code.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **Apache License, Version 2.0**.  
-See the [LICENSE](LICENSE) file for complete details.
-
----
-
-<div align="center">
-
-**Built with security, privacy, and modern web standards.**  
-*SecureVault is ready for unpacked installation in Chrome, Edge, Brave, and Firefox.*
-
-</div>
+Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) for full details.

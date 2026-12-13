@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="100%" role="img" aria-label="Cross-Browser Extension Runtime and Dual UI Architecture">
+  <defs>
+    <linearGradient id="cardSurface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F1813" />
+      <stop offset="100%" stop-color="#090E0B" />
+    </linearGradient>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34D399" />
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1192" height="462" rx="18" fill="#070A08" stroke="#10B981" stroke-opacity="0.3" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="36" y="42" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">
+    Cross-Browser Extension Architecture &amp; Dual UI Runtime
+  </text>
+  <text x="36" y="64" fill="#A1AAA4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+    Single React + TypeScript codebase compiled into Chrome MV3 and Firefox MV3 packages with persistent window support
+  </text>
+
+  <!-- TOP: BUILD TARGETS -->
+  <g transform="translate(36, 86)">
+    <!-- Chrome Build -->
+    <rect x="0" y="0" width="356" height="86" rx="12" fill="url(#cardSurface)" stroke="#3B82F6" stroke-opacity="0.5" stroke-width="1.5" />
+    <circle cx="24" cy="28" r="10" fill="#2563EB" fill-opacity="0.25" stroke="#60A5FA" stroke-width="1.5" />
+    <circle cx="24" cy="28" r="4" fill="#60A5FA" />
+    <text x="42" y="33" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Google Chrome / Chromium</text>
+    <text x="16" y="56" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="11">npm run build:chrome → chrome-dist/</text>
+    <text x="16" y="74" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">MV3 Manifest • CSP strict • storage only</text>
+
+    <!-- Firefox Build -->
+    <rect x="380" y="0" width="386" height="86" rx="12" fill="url(#cardSurface)" stroke="#F97316" stroke-opacity="0.55" stroke-width="1.5" />
+    <circle cx="404" cy="28" r="10" fill="#EA580C" fill-opacity="0.25" stroke="#FB923C" stroke-width="1.5" />
+    <circle cx="404" cy="28" r="4" fill="#FB923C" />
+    <text x="422" y="33" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Mozilla Firefox (AMO Validated)</text>
+    <text x="396" y="56" fill="#FDBA74" font-family="ui-monospace, monospace" font-size="11">npm run build:firefox → firefox-dist/ (.xpi)</text>
+    <text x="396" y="74" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">MV3 + gecko.id + data_collection: ["none"]</text>
+
+    <!-- Privacy Airgap Box -->
+    <rect x="790" y="0" width="338" height="86" rx="12" fill="#1C1012" stroke="#EF4444" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="808" y="28" fill="#FCA5A5" font-family="ui-monospace, monospace" font-size="12" font-weight="700">✕ ZERO NETWORK / CLOUD ACCESS</text>
+    <text x="808" y="50" fill="#FECACA" font-family="system-ui, sans-serif" font-size="12">No &lt;all_urls&gt;, no content scripts, no analytics,</text>
+    <text x="808" y="68" fill="#FECACA" font-family="system-ui, sans-serif" font-size="12">no remote APIs, no plaintext storage.</text>
+  </g>
+
+  <!-- Connectors down to UI Modes -->
+  <path d="M 214 172 V 206" stroke="#34D399" stroke-width="2" marker-end="url(#arrEmerald)" />
+  <path d="M 600 172 V 206" stroke="#34D399" stroke-width="2" marker-end="url(#arrEmerald)" />
+
+  <!-- MIDDLE ROW: THREE INTERFACES -->
+  <g transform="translate(36, 212)">
+    <!-- UI 1: Action Popup -->
+    <rect x="0" y="0" width="356" height="122" rx="12" fill="url(#cardSurface)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="16" y="26" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">UI 1 • TOOLBAR POPUP (390px)</text>
+    <text x="16" y="48" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">popup.html — Instant Operations</text>
+    <text x="16" y="70" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• HTML5 Drag &amp; Drop (keeps popup open)</text>
+    <text x="16" y="90" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Single-file Encrypt / Decrypt &amp; PassGen</text>
+    <text x="16" y="110" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Entry: src/extension/popup.tsx</text>
+
+    <!-- UI 2: Detached Persistent Window -->
+    <rect x="380" y="0" width="386" height="122" rx="12" fill="url(#cardSurface)" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="396" y="26" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">UI 2 • DETACHED WINDOW (440×640)</text>
+    <text x="396" y="48" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">openPopupWindow() — Persistent File Picker</text>
+    <text x="396" y="70" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Uses chrome.windows / browser.windows API</text>
+    <text x="396" y="90" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Stays open when OS file picker steals focus</text>
+    <text x="396" y="110" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10">popup.html?mode=window</text>
+
+    <!-- UI 3: Full-Page Dashboard -->
+    <rect x="790" y="0" width="338" height="122" rx="12" fill="url(#cardSurface)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="806" y="26" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">UI 3 • FULL WORKSPACE TAB</text>
+    <text x="806" y="48" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">dashboard.html — Batch &amp; Audits</text>
+    <text x="806" y="70" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Multi-file batch encryption queue</text>
+    <text x="806" y="90" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Configurable KDF (100k / 250k / 600k)</text>
+    <text x="806" y="110" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Entry: src/extension/dashboard.tsx</text>
+  </g>
+
+  <!-- Animated Flow Lines into Shared Core -->
+  <path d="M 214 334 V 358 H 600 V 370" fill="none" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.8" />
+  <path d="M 600 334 V 370" fill="none" stroke="#10B981" stroke-opacity="0.8" stroke-width="2" marker-end="url(#arrEmerald)" />
+  <path d="M 995 334 V 358 H 600" fill="none" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.8" />
+
+  <circle r="4" fill="#34D399">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 214 334 V 358 H 600 V 372" />
+  </circle>
+  <circle r="4" fill="#34D399">
+    <animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M 995 334 V 358 H 600 V 372" />
+  </circle>
+
+  <!-- BOTTOM SHARED CORE BAR -->
+  <g transform="translate(36, 376)">
+    <rect x="0" y="0" width="1128" height="68" rx="12" fill="#0B2016" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5" />
+    <circle cx="28" cy="34" r="7" fill="#10B981">
+      <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <text x="48" y="30" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">
+      Shared Cryptographic &amp; Compatibility Core
+    </text>
+    <text x="48" y="50" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="12">
+      src/extension/browser.ts (chrome.* / browser.*)  •  src/services/fileEncryptionService.ts  •  src/services/fileDecryptionService.ts  •  window.crypto.subtle
+    </text>
+  </g>
+</svg>
