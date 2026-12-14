@@ -1,0 +1,16 @@
+{
+  "name": "securevault-docs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static documentation website for the SecureVault browser extension.",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview --port 4173"
+  },
+  "devDependencies": {
+    "mermaid": "^11.4.0",
+    "vitepress": "^1.6.3"
+  }
+}

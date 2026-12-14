@@ -10,3 +10,6 @@ coverage/
 !.env.example
 *.xpi
 *.zip
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/

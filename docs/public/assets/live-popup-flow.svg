@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="100%" role="img" aria-label="Live Interaction Modes: Popup Drag &amp; Drop, Detached Window, and Full Dashboard">
+  <defs>
+    <linearGradient id="bgP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B09" />
+      <stop offset="100%" stop-color="#0B130F" />
+    </linearGradient>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34D399" />
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1192" height="372" rx="18" fill="url(#bgP)" stroke="#10B981" stroke-opacity="0.3" stroke-width="1.5" />
+
+  <text x="36" y="42" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">
+    How SecureVault Works Inside Your Browser (Live Interaction Guide)
+  </text>
+  <text x="36" y="64" fill="#A1AAA4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+    Three seamless ways to encrypt &amp; decrypt files without losing state when OS file dialogs open
+  </text>
+
+  <!-- COLUMN 1: TOOLBAR POPUP + DRAG & DROP -->
+  <g transform="translate(36, 90)">
+    <rect x="0" y="0" width="356" height="256" rx="14" fill="#0D1511" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="0" y="0" width="356" height="34" rx="14" fill="#101D16" />
+    <text x="16" y="22" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">MODE 1 • POPUP DRAG &amp; DROP</text>
+
+    <!-- Mock Popup Window -->
+    <rect x="20" y="48" width="190" height="190" rx="10" fill="#080B09" stroke="#1E3529" stroke-width="1.2" />
+    <rect x="20" y="48" width="190" height="24" rx="10" fill="#101612" />
+    <circle cx="34" cy="60" r="5" fill="#10B981" />
+    <text x="45" y="64" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="10" font-weight="700">SecureVault v1.0.0</text>
+
+    <!-- Dropzone inside popup -->
+    <rect x="32" y="84" width="166" height="86" rx="8" fill="#0B140F" stroke="#10B981" stroke-dasharray="5 4" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite" />
+    </rect>
+    <text x="115" y="132" text-anchor="middle" fill="#D1FAE5" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Drop File Here</text>
+    <text x="115" y="148" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9">Popup stays open</text>
+
+    <!-- Animated File Icon flying into Dropzone -->
+    <g>
+      <rect x="242" y="84" width="34" height="40" rx="5" fill="#064E3B" stroke="#34D399" stroke-width="1.4" />
+      <text x="259" y="109" text-anchor="middle" fill="#ECFDF5" font-family="ui-monospace, monospace" font-size="9" font-weight="700">PDF</text>
+      <animateTransform attributeName="transform" type="translate" values="60,-10; -135,18; -135,18; 60,-10" keyTimes="0;0.45;0.8;1" dur="3.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.75;1" dur="3.6s" repeatCount="indefinite" />
+    </g>
+
+    <!-- Button inside popup -->
+    <rect x="32" y="184" width="166" height="24" rx="6" fill="#10B981" />
+    <text x="115" y="200" text-anchor="middle" fill="#050806" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Encrypt Files</text>
+
+    <!-- Explanation Text Right Side -->
+    <text x="224" y="158" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Zero Focus Loss</text>
+    <text x="224" y="176" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Dragging files keeps</text>
+    <text x="224" y="191" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">the browser popup</text>
+    <text x="224" y="206" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">active &amp; responsive.</text>
+  </g>
+
+  <!-- COLUMN 2: DETACHED PERSISTENT WINDOW -->
+  <g transform="translate(422, 90)">
+    <rect x="0" y="0" width="356" height="256" rx="14" fill="#0D1511" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5" />
+    <rect x="0" y="0" width="356" height="34" rx="14" fill="#102119" />
+    <text x="16" y="22" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">MODE 2 • DETACHED WINDOW</text>
+
+    <!-- Detached Window Frame -->
+    <rect x="20" y="48" width="190" height="190" rx="10" fill="#080B09" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.4" />
+    <rect x="20" y="48" width="190" height="24" rx="10" fill="#13251B" />
+    <circle cx="32" cy="60" r="3" fill="#EF4444" />
+    <circle cx="42" cy="60" r="3" fill="#FBBF24" />
+    <circle cx="52" cy="60" r="3" fill="#10B981" />
+    <text x="64" y="63" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="9">mode=window</text>
+
+    <!-- OS Picker Modal Overlay Simulation -->
+    <rect x="34" y="88" width="162" height="74" rx="6" fill="#15221B" stroke="#60A5FA" stroke-opacity="0.65" />
+    <text x="115" y="108" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10" font-weight="700">OS File Picker Open</text>
+    <rect x="48" y="118" width="134" height="16" rx="4" fill="#0B130F" />
+    <text x="56" y="129" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="9">contract.pdf (selected)</text>
+    <text x="115" y="152" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="9" font-weight="700">✓ Window Remains Open!</text>
+
+    <rect x="34" y="178" width="162" height="26" rx="6" fill="#064E3B" stroke="#10B981" />
+    <text x="115" y="195" text-anchor="middle" fill="#ECFDF5" font-family="ui-monospace, monospace" font-size="9" font-weight="700">chrome.windows.create()</text>
+
+    <!-- Animated pulsing lock badge -->
+    <circle cx="285" cy="96" r="24" fill="#0D261A" stroke="#34D399" stroke-opacity="0.5" stroke-width="1.5">
+      <animate attributeName="r" values="22;26;22" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="285" y="100" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">440×640</text>
+
+    <text x="224" y="152" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Browse Files Safely</text>
+    <text x="224" y="170" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Click ↗ icon to open</text>
+    <text x="224" y="185" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">a persistent window</text>
+    <text x="224" y="200" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">that ignores blur close.</text>
+  </g>
+
+  <!-- COLUMN 3: FULL WORKSPACE DASHBOARD -->
+  <g transform="translate(808, 90)">
+    <rect x="0" y="0" width="356" height="256" rx="14" fill="#0D1511" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="0" y="0" width="356" height="34" rx="14" fill="#101D16" />
+    <text x="16" y="22" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">MODE 3 • FULL DASHBOARD TAB</text>
+
+    <!-- Browser Tab Mockup -->
+    <rect x="20" y="48" width="316" height="190" rx="10" fill="#080B09" stroke="#1E3529" stroke-width="1.2" />
+    <rect x="20" y="48" width="316" height="24" rx="10" fill="#101612" />
+    <text x="34" y="64" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9">extension://.../dashboard.html</text>
+
+    <!-- Sidebar + Main Area -->
+    <rect x="28" y="80" width="66" height="148" rx="6" fill="#0D1410" />
+    <rect x="34" y="90" width="54" height="14" rx="3" fill="#10B981" fill-opacity="0.25" />
+    <rect x="34" y="110" width="54" height="14" rx="3" fill="#16221B" />
+    <rect x="34" y="130" width="54" height="14" rx="3" fill="#16221B" />
+    <rect x="34" y="150" width="54" height="14" rx="3" fill="#16221B" />
+
+    <!-- Batch Queue Rows with Live Progress -->
+    <rect x="104" y="80" width="222" height="38" rx="6" fill="#0F1913" stroke="#10B981" stroke-opacity="0.3" />
+    <text x="114" y="96" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="9" font-weight="700">batch_archive.zip → .svault</text>
+    <rect x="114" y="104" width="200" height="5" rx="2.5" fill="#18271F" />
+    <rect x="114" y="104" width="200" height="5" rx="2.5" fill="#10B981">
+      <animate attributeName="width" values="10;200;200" keyTimes="0;0.7;1" dur="3s" repeatCount="indefinite" />
+    </rect>
+
+    <rect x="104" y="126" width="222" height="38" rx="6" fill="#0F1913" stroke="#10B981" stroke-opacity="0.3" />
+    <text x="114" y="142" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="9" font-weight="700">presentation.pptx → .svault</text>
+    <rect x="114" y="150" width="200" height="5" rx="2.5" fill="#18271F" />
+    <rect x="114" y="150" width="200" height="5" rx="2.5" fill="#34D399">
+      <animate attributeName="width" values="0;200;200" keyTimes="0;0.85;1" dur="3s" repeatCount="indefinite" />
+    </rect>
+
+    <rect x="104" y="172" width="222" height="56" rx="6" fill="#0B130E" stroke="#1E3529" />
+    <text x="114" y="192" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Batch Queue • 600k KDF • Audit Log</text>
+    <text x="114" y="208" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="9">Full multi-file workspace with theme</text>
+    <text x="114" y="220" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="9">toggle and session operation history.</text>
+  </g>
+</svg>

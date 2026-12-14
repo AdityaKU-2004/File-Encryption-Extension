@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="100%" role="img" aria-label="Live .svault Binary Container Anatomy (55-Byte Header + Authenticated Payloads)">
+  <defs>
+    <linearGradient id="bgC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B09" />
+      <stop offset="100%" stop-color="#0B120E" />
+    </linearGradient>
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0" />
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="headerTrackClip">
+      <rect x="36" y="116" width="1128" height="106" rx="12" />
+    </clipPath>
+  </defs>
+
+  <rect x="4" y="4" width="1192" height="402" rx="18" fill="url(#bgC)" stroke="#10B981" stroke-opacity="0.3" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="36" y="42" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">
+    .svault Binary Container Layout (Exact Byte Map)
+  </text>
+  <text x="36" y="64" fill="#A1AAA4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+    Fixed 55-byte big-endian binary header followed by two independently authenticated AES-256-GCM ciphertexts
+  </text>
+
+  <!-- Live Header Inspector Indicator -->
+  <g transform="translate(888, 26)">
+    <rect x="0" y="0" width="276" height="30" rx="8" fill="#0F2018" stroke="#10B981" stroke-opacity="0.4" />
+    <circle cx="16" cy="15" r="4" fill="#34D399">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.5s" repeatCount="indefinite" />
+    </circle>
+    <text x="28" y="19" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+      HEADER_SIZE = 55 BYTES (v1)
+    </text>
+  </g>
+
+  <!-- Bracket Label for 55B Header -->
+  <path d="M 36 104 V 94 H 1164 V 104" fill="none" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.5" />
+  <rect x="470" y="82" width="260" height="22" rx="6" fill="#0A1811" />
+  <text x="600" y="97" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+    BINARY HEADER [Bytes 0x00 .. 0x36]
+  </text>
+
+  <!-- 55-Byte Header Segments -->
+  <g clip-path="url(#headerTrackClip)">
+    <rect x="36" y="116" width="1128" height="106" rx="12" fill="#0C1410" stroke="#1E3529" />
+
+    <!-- Segment 1: Magic Bytes (6B) -->
+    <rect x="44" y="124" width="132" height="90" rx="8" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6" />
+    <text x="110" y="146" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">0..5 (6B)</text>
+    <text x="110" y="170" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="15" font-weight="800">"SVAULT"</text>
+    <text x="110" y="196" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10">Magic Signature</text>
+
+    <!-- Segment 2: Version (1B) -->
+    <rect x="184" y="124" width="84" height="90" rx="8" fill="#12271D" stroke="#10B981" stroke-opacity="0.45" />
+    <text x="226" y="146" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">6 (1B)</text>
+    <text x="226" y="170" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="15" font-weight="700">0x01</text>
+    <text x="226" y="196" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Version</text>
+
+    <!-- Segment 3: Iterations (4B) -->
+    <rect x="276" y="124" width="144" height="90" rx="8" fill="#12271D" stroke="#10B981" stroke-opacity="0.45" />
+    <text x="348" y="146" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">7..10 (4B BE)</text>
+    <text x="348" y="170" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="14" font-weight="700">Iterations</text>
+    <text x="348" y="196" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">uint32 (100k-600k)</text>
+
+    <!-- Segment 4: Salt (16B) -->
+    <rect x="428" y="124" width="212" height="90" rx="8" fill="#1B2413" stroke="#FBBF24" stroke-opacity="0.55" />
+    <text x="534" y="146" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, monospace" font-size="10" font-weight="700">11..26 (16B)</text>
+    <text x="534" y="170" text-anchor="middle" fill="#FEF3C7" font-family="ui-monospace, monospace" font-size="15" font-weight="700">PBKDF2 Salt</text>
+    <text x="534" y="196" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="10">128-bit CSPRNG</text>
+
+    <!-- Segment 5: Metadata IV (12B) -->
+    <rect x="648" y="124" width="176" height="90" rx="8" fill="#12212E" stroke="#60A5FA" stroke-opacity="0.5" />
+    <text x="736" y="146" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="10" font-weight="700">27..38 (12B)</text>
+    <text x="736" y="170" text-anchor="middle" fill="#EFF6FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">Metadata IV</text>
+    <text x="736" y="196" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10">96-bit GCM Nonce</text>
+
+    <!-- Segment 6: Payload IV (12B) -->
+    <rect x="832" y="124" width="176" height="90" rx="8" fill="#12212E" stroke="#60A5FA" stroke-opacity="0.5" />
+    <text x="920" y="146" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="10" font-weight="700">39..50 (12B)</text>
+    <text x="920" y="170" text-anchor="middle" fill="#EFF6FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">Payload IV</text>
+    <text x="920" y="196" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10">96-bit GCM Nonce</text>
+
+    <!-- Segment 7: Metadata Length (4B) -->
+    <rect x="1016" y="124" width="140" height="90" rx="8" fill="#12271D" stroke="#10B981" stroke-opacity="0.45" />
+    <text x="1086" y="146" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">51..54 (4B BE)</text>
+    <text x="1086" y="170" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Meta Len (M)</text>
+    <text x="1086" y="196" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">uint32 byte len</text>
+
+    <!-- Sweeping Header Scanner Light -->
+    <rect x="-140" y="116" width="140" height="106" fill="url(#scanBeam)">
+      <animate attributeName="x" values="-140;1200" dur="3.8s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Vertical Connectors to Encrypted Regions -->
+  <path d="M 320 222 V 252" stroke="#10B981" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4" />
+  <path d="M 880 222 V 252" stroke="#10B981" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4" />
+
+  <!-- Encrypted Metadata & Encrypted File Payload Blocks -->
+  <g transform="translate(36, 256)">
+    <!-- Metadata Ciphertext Block -->
+    <rect x="0" y="0" width="460" height="114" rx="12" fill="#0F1C16" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.5" />
+    <text x="18" y="26" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+      BYTES 55 .. (55 + M - 1) • ENCRYPTED METADATA
+    </text>
+    <text x="18" y="50" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+      AES-256-GCM(JSON Metadata, Metadata IV)
+    </text>
+    <text x="18" y="72" fill="#A1AAA4" font-family="ui-monospace, monospace" font-size="11">
+      { originalName, originalSize, originalMimeType, encryptedAt }
+    </text>
+    <rect x="18" y="84" width="244" height="20" rx="5" fill="#064E3B" />
+    <text x="140" y="98" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">
+      + 16-Byte GCM Authentication Tag
+    </text>
+
+    <!-- Plus connector -->
+    <circle cx="484" cy="57" r="14" fill="#11221A" stroke="#10B981" stroke-opacity="0.6" />
+    <text x="484" y="62" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="16" font-weight="700">+</text>
+
+    <!-- File Payload Ciphertext Block -->
+    <rect x="508" y="0" width="620" height="114" rx="12" fill="#0F1C16" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="526" y="26" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+      BYTES (55 + M) .. EOF • ENCRYPTED BINARY PAYLOAD
+    </text>
+    <text x="526" y="50" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+      AES-256-GCM(Raw File ArrayBuffer, Payload IV)
+    </text>
+    <text x="526" y="72" fill="#A1AAA4" font-family="ui-monospace, monospace" font-size="11">
+      Preserves videos, PDFs, Office docs, images, audio, archives, and executables byte-for-byte
+    </text>
+    <rect x="526" y="84" width="272" height="20" rx="5" fill="#064E3B" />
+    <text x="662" y="98" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">
+      + 16-Byte GCM Authentication Tag (EOF)
+    </text>
+
+    <!-- Animated integrity pulse on Payload Block -->
+    <circle cx="1104" cy="24" r="5" fill="#34D399">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+  </g>
+</svg>

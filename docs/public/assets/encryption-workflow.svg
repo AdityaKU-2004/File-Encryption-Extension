@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%" role="img" aria-label="Live Animated SecureVault Encryption and Decryption Pipeline">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E1612" />
+      <stop offset="100%" stop-color="#090E0B" />
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34D399" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#FBBF24" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#60A5FA" />
+    </marker>
+    <path id="encryptFlowPath1" d="M 245 170 H 310" />
+    <path id="encryptFlowPath2" d="M 550 170 H 615" />
+    <path id="encryptFlowPath3" d="M 885 170 H 945" />
+    <path id="decryptFlowPath" d="M 1055 280 V 350 H 145 V 415" />
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="4" y="4" width="1192" height="532" rx="18" fill="#070A08" stroke="#10B981" stroke-opacity="0.3" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="36" y="44" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">
+    Live Encryption &amp; Decryption Workflow (Web Cryptography API)
+  </text>
+  <text x="36" y="66" fill="#A1AAA4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+    Every stage executes locally in browser memory via SubtleCrypto — zero network requests, zero plaintext persistence
+  </text>
+
+  <!-- Legend -->
+  <g transform="translate(815, 28)" font-family="ui-monospace, monospace" font-size="11">
+    <rect x="0" y="0" width="350" height="32" rx="8" fill="#0E1511" stroke="#1E2D24" />
+    <circle cx="18" cy="16" r="4.5" fill="#34D399">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite" />
+    </circle>
+    <text x="30" y="20" fill="#D1FAE5">Encrypt Flow</text>
+    <circle cx="145" cy="16" r="4.5" fill="#60A5FA">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" repeatCount="indefinite" />
+    </circle>
+    <text x="157" y="20" fill="#DBEAFE">Decrypt Verify</text>
+    <circle cx="268" cy="16" r="4.5" fill="#FBBF24" />
+    <text x="280" y="20" fill="#FEF3C7">CSPRNG</text>
+  </g>
+
+  <!-- STAGE 1: FILE & ENTROPY INPUT -->
+  <g transform="translate(36, 98)">
+    <rect x="0" y="0" width="210" height="178" rx="14" fill="url(#panelBg)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="0" y="0" width="210" height="6" rx="3" fill="url(#accentBar)" />
+    <text x="16" y="30" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STEP 1 • INPUT &amp; CSPRNG</text>
+    <text x="16" y="54" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Raw File + Password</text>
+
+    <rect x="16" y="68" width="178" height="28" rx="6" fill="#131E18" stroke="#1F3328" />
+    <text x="26" y="86" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11">file.arrayBuffer()</text>
+
+    <rect x="16" y="104" width="178" height="28" rx="6" fill="#131E18" stroke="#1F3328" />
+    <text x="26" y="122" fill="#FDE68A" font-family="ui-monospace, monospace" font-size="11">Salt (16B) + 2× IV (12B)</text>
+
+    <text x="16" y="156" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">window.crypto.getRandomValues</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M 248 187 H 304" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+  <circle r="4.5" fill="#6EE7B7">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 248 187 H 302" />
+  </circle>
+
+  <!-- STAGE 2: PBKDF2 KEY DERIVATION -->
+  <g transform="translate(310, 98)">
+    <rect x="0" y="0" width="240" height="178" rx="14" fill="url(#panelBg)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="0" y="0" width="240" height="6" rx="3" fill="url(#accentBar)" />
+    <text x="16" y="30" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STEP 2 • KEY DERIVATION</text>
+    <text x="16" y="54" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">PBKDF2-HMAC-SHA256</text>
+
+    <!-- Animated KDF Spinner & Key Output -->
+    <g transform="translate(44, 108)">
+      <circle r="24" fill="#0B1912" stroke="#10B981" stroke-opacity="0.25" stroke-width="3" />
+      <circle r="24" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="38 112" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.6s" repeatCount="indefinite" />
+      </circle>
+      <text x="0" y="4" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">KDF</text>
+    </g>
+
+    <text x="82" y="96" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11">100,000 – 600,000</text>
+    <text x="82" y="114" fill="#34D399" font-family="ui-monospace, monospace" font-size="11">iterations</text>
+    <text x="82" y="132" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Non-extractable Key</text>
+
+    <rect x="16" y="144" width="208" height="22" rx="5" fill="#0D2419" stroke="#10B981" stroke-opacity="0.3" />
+    <text x="120" y="159" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="11" font-weight="600">→ 256-bit AES-GCM CryptoKey</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M 552 187 H 608" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+  <circle r="4.5" fill="#6EE7B7">
+    <animateMotion dur="1.8s" begin="0.45s" repeatCount="indefinite" path="M 552 187 H 606" />
+  </circle>
+
+  <!-- STAGE 3: DUAL AES-256-GCM ENCRYPTION -->
+  <g transform="translate(614, 98)">
+    <rect x="0" y="0" width="270" height="178" rx="14" fill="url(#panelBg)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="0" y="0" width="270" height="6" rx="3" fill="url(#accentBar)" />
+    <text x="16" y="30" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STEP 3 • AUTHENTICATED CIPHER</text>
+    <text x="16" y="54" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Dual AES-256-GCM Streams</text>
+
+    <!-- Sub-box A: Metadata -->
+    <rect x="16" y="68" width="238" height="44" rx="8" fill="#121E17" stroke="#10B981" stroke-opacity="0.35" />
+    <text x="26" y="86" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1. Metadata JSON (Meta IV)</text>
+    <text x="26" y="102" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">name, mime, size, time + 16B Tag</text>
+
+    <!-- Sub-box B: File Binary -->
+    <rect x="16" y="120" width="238" height="44" rx="8" fill="#121E17" stroke="#10B981" stroke-opacity="0.35" />
+    <text x="26" y="138" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2. Binary Payload (Payload IV)</text>
+    <text x="26" y="154" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">raw file bytes + 16B GCM Auth Tag</text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <path d="M 886 187 H 940" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+  <circle r="4.5" fill="#6EE7B7">
+    <animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M 886 187 H 938" />
+  </circle>
+
+  <!-- STAGE 4: .SVAULT OUTPUT CONTAINER -->
+  <g transform="translate(946, 98)">
+    <rect x="0" y="0" width="218" height="178" rx="14" fill="url(#panelBg)" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.8" />
+    <rect x="0" y="0" width="218" height="6" rx="3" fill="url(#accentBar)" />
+    <text x="16" y="30" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STEP 4 • CONTAINER</text>
+    <text x="16" y="54" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">file.ext.svault</text>
+
+    <!-- Mini container blocks -->
+    <rect x="16" y="68" width="186" height="22" rx="4" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6" />
+    <text x="109" y="83" text-anchor="middle" fill="#ECFDF5" font-family="ui-monospace, monospace" font-size="10" font-weight="700">55B Binary Header (SVAULT)</text>
+
+    <rect x="16" y="95" width="186" height="22" rx="4" fill="#132A20" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="109" y="110" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="10">Encrypted Metadata + Tag</text>
+
+    <rect x="16" y="122" width="186" height="22" rx="4" fill="#0F2019" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="109" y="137" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10">Encrypted Payload + Tag</text>
+
+    <text x="109" y="164" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="600">
+      ✓ Ready for Local Download
+    </text>
+  </g>
+
+  <!-- RETURN DECRYPTION LOOP PATH -->
+  <path d="M 1055 278 V 322 H 150 V 352" fill="none" stroke="#60A5FA" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowBlue)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite" />
+  </path>
+  <circle r="4.5" fill="#93C5FD">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 1055 278 V 322 H 150 V 350" />
+  </circle>
+
+  <rect x="465" y="308" width="275" height="26" rx="13" fill="#0C1726" stroke="#3B82F6" stroke-opacity="0.5" />
+  <text x="602" y="325" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+    DECRYPTION &amp; AUTHENTICATION ROUNDTRIP
+  </text>
+
+  <!-- BOTTOM ROW: DECRYPTION & TAMPER DETECTION -->
+  <!-- Box D1: Header Slice Validation -->
+  <g transform="translate(36, 358)">
+    <rect x="0" y="0" width="270" height="146" rx="14" fill="url(#panelBg)" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="16" y="28" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DECRYPT 1 • HEADER CHECK</text>
+    <text x="16" y="50" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">file.slice(0, 55) Fast Inspect</text>
+    <text x="16" y="74" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11">• Verify "SVAULT" + Version 0x01</text>
+    <text x="16" y="94" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11">• Read Salt, IVs &amp; Iteration Count</text>
+    <text x="16" y="114" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11">• Re-derive 256-bit AES Key</text>
+    <text x="16" y="134" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10">Avoids reading invalid files into RAM</text>
+  </g>
+
+  <path d="M 308 431 H 362" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+  <!-- Box D2: GCM Tag Verification -->
+  <g transform="translate(368, 358)">
+    <rect x="0" y="0" width="380" height="146" rx="14" fill="url(#panelBg)" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="16" y="28" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DECRYPT 2 • GCM AUTHENTICATION GATE</text>
+    <text x="16" y="50" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Verify Password &amp; 128-bit Auth Tags</text>
+
+    <!-- Pass & Fail branches inside box -->
+    <rect x="16" y="64" width="168" height="66" rx="8" fill="#0B2217" stroke="#10B981" stroke-opacity="0.45" />
+    <text x="26" y="84" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✓ VALID TAG</text>
+    <text x="26" y="102" fill="#D1FAE5" font-family="system-ui, sans-serif" font-size="11">Metadata &amp; payload</text>
+    <text x="26" y="118" fill="#D1FAE5" font-family="system-ui, sans-serif" font-size="11">authenticated cleanly</text>
+
+    <rect x="196" y="64" width="168" height="66" rx="8" fill="#2A1215" stroke="#EF4444" stroke-opacity="0.45" />
+    <text x="206" y="84" fill="#F87171" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✕ MISMATCH / TAMPER</text>
+    <text x="206" y="102" fill="#FECACA" font-family="system-ui, sans-serif" font-size="11">Aborts before emitting</text>
+    <text x="206" y="118" fill="#FECACA" font-family="system-ui, sans-serif" font-size="11">any corrupted bytes</text>
+  </g>
+
+  <path d="M 750 431 H 804" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+  <circle r="4.5" fill="#6EE7B7">
+    <animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M 750 431 H 802" />
+  </circle>
+
+  <!-- Box D3: Byte-for-Byte Restoration -->
+  <g transform="translate(810, 358)">
+    <rect x="0" y="0" width="354" height="146" rx="14" fill="url(#panelBg)" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5" />
+    <text x="16" y="28" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DECRYPT 3 • BYTE-FOR-BYTE RESTORE</text>
+    <text x="16" y="50" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Exact Original File Recovered</text>
+    <text x="16" y="76" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">• Filename sanitized &amp; restored</text>
+    <text x="16" y="96" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">• Original MIME type re-attached</text>
+    <text x="16" y="116" fill="#34D399" font-family="ui-monospace, monospace" font-size="11">• SHA-256 checksum === original</text>
+    <text x="16" y="135" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Zero memory retention after download URL revocation</text>
+  </g>
+</svg>
